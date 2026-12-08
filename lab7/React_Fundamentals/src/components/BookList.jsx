@@ -1,9 +1,15 @@
-import React from 'react'
+import Book from "./Book";
+import { books } from "../data.js";
 
-const BookList = () => {
+function BookList() {
   return (
-    <div>BookList</div>
-  )
-}
+    <>
+      <h1> Book List are : total {books.length} found</h1>
 
-export default BookList
+      {books.map((item) => (
+        <Book {...item} />
+      ))}
+    </>
+  );
+}
+export default BookList;

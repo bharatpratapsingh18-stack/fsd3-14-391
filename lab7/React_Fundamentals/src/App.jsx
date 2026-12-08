@@ -1,23 +1,28 @@
-function Hello(args){
-  return(
+// function must return single element
+// <> </> : fragments can be used to group multiple elements
+// component - any js function returns html directly
+//  component can be called as html tag
+// the tag must be closed
+// component first character must be capital
+
+// import BookList from "./components/BookList";
+import MyButton from "./components/MyButton";
+
+export default function App() {
+  // // let counter = 10;
+  // const [counter ,  setCounter]=useState (10)
+  // function handleClick (){
+  //   // counter++;
+  //   setCounter(counter + 1);
+  //   console.log('counter:',counter);
+  // }
+  return (
     <>
-    <h1>{args.name}</h1>
-    <h2>Rs. {args.price} </h2>
-    <h3>Author {args.author}</h3>
+      <MyButton/>
+      <MyButton/>
+      <MyButton/>
+      <MyButton/>
+      
     </>
   );
-}
-
-// <> </> : fragments can be used to wrap multiple elements 
-// function must return single element
-// compnent - any js function returns html directly
-//compnent can be called as html tag. The tag must be closed.
-//component first character must be capital.
-export default function App(){
-  return(
-    <>
-  <h1>Hello React</h1>
-  <Hello name="let us c" price="150" author="F. Scott Fitzgerald" />
- </>
-)
 }
