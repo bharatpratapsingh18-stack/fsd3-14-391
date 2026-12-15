@@ -7,6 +7,7 @@
 
 // import BookList from "./components/BookList";
 import MyButton from "./components/MyButton";
+import Products from "./components/Products";
 
 export default function App() {
   // // let counter = 10;
@@ -17,12 +18,6 @@ export default function App() {
   //   console.log('counter:',counter);
   // }
   return (
-    <>
-      <MyButton/>
-      <MyButton/>
-      <MyButton/>
-      <MyButton/>
-      
-    </>
+      <Products/>
   );
 }
