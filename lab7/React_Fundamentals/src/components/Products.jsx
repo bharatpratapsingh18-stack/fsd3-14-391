@@ -12,56 +12,59 @@ const Products = () => {
       console.log("Error:", error);
     }
   };
-  const productPromise = loadProducts();
-
   useEffect(() => {
     loadProducts();
   }, []);
 
- return (
-  <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-    <h1 className="text-2xl font-bold text-gray-900 mb-6">
-      Total {products.length} Products found
-    </h1>
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <h1 className="mb-6 text-center text-2xl font-bold tracking-tight text-gray-900">
+        Total {products.length} Products found
+      </h1>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {products.map((item, index) => (
-        <div
-          key={item.id ?? index}
-          className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col"
-        >
-          <img
-            src={item.thumbnail}
-            alt={item.title}
-            className="w-full h-48 object-cover bg-gray-100"
-          />
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {products.map((item) => (
+          <div
+            key={item.id ?? item.title}
+            className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
+          >
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              className="h-48 w-full object-cover bg-gray-100"
+            />
 
-          <div className="p-4 flex flex-col flex-1">
-            <h2 className="text-lg font-semibold text-gray-900 line-clamp-1">
-              {item.title}
-            </h2>
+            <div className="flex flex-1 flex-col p-4">
+              <div className="mb-2 flex items-start justify-between gap-2">
+                <h2 className="line-clamp-1 text-base font-semibold text-gray-900">
+                  {item.title}
+                </h2>
+                <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                  ★ {item.rating}
+                </span>
+              </div>
 
-            <p className="text-sm text-gray-600 mt-1 line-clamp-2 flex-1">
-              {item.description}
-            </p>
+              <p className="mb-4 line-clamp-2 text-sm text-gray-600">
+                {item.description}
+              </p>
 
-            <div className="flex items-center justify-between mt-4 mb-4">
-              <h4 className="text-lg font-bold text-gray-900">
-                Price: ${item.price}
-              </h4>
-              <h3 className="text-sm font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded-md">
-                ⭐ {item.rating}
-              </h3>
+              <div className="mt-auto flex items-center justify-between pt-2">
+                <span className="text-lg font-bold text-gray-900">
+                  ${item.price}
+                </span>
+
+                <button
+                  type="button"
+                  className="rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.99]"
+                >
+                  Add to Cart
+                </button>
+              </div>
             </div>
-
-            <button className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
-              Add To Cart
-            </button>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
 };
 export default Products;
